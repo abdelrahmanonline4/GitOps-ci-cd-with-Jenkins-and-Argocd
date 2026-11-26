@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -48,40 +47,19 @@ pipeline {
                 '''
             }
         }
-
-        stage('Approval Gate') {
-            steps {
-                timeout(time: 10, unit: 'MINUTES') {
-                    input(
-                        message: 'Approve Deployment to Kubernetes?',
-                        ok: 'Deploy Now',
-                        submitter: 'admin'
-                    )
-                }
-            }
-        }
-
-        stage('Deploy to Kubernetes') {
-            steps {
-                sh '''
-                    cd kubernetes
-                    kubectl apply -f .
-                '''
-            }
-        }
     }
 
     post {
         success {
-            echo 'CI/CD Pipeline Completed Successfully!'
+            echo 'CI Pipeline Completed Successfully!'
         }
 
         failure {
-            echo 'CI/CD Pipeline Failed!'
+            echo 'CI Pipeline Failed!'
         }
 
-        aborted {
-            echo 'Deployment Cancelled or Approval Timed Out!'
+        always {
+            sh 'docker logout'
         }
     }
 }
