@@ -1,7 +1,6 @@
 # GitOps-ci-cd-with-Jenkins-and-Argocd
 GitOps-ci/cd with Jenkins and Argocd
 
-![image](https://github.com/user-attachments/assets/992a87a5-c906-48ae-862e-2dd97c7eac09)
 
 
 
